@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Geometry Lab product requirements, California mathematics standards, lesson specifications, and Codex implementation prompt.">
+  <title>Geometry Lab — Product Requirements Document</title>
+  <style>
+    :root { color-scheme: light dark; --page:#f5f7fb; --paper:#fff; --text:#1d2b3c; --muted:#526276; --line:#dbe3ed; --brand:#176b70; --soft:#eaf4f3; --code:#eff3f8; --link:#155e91; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:28px; }
+    body { margin:0; background:var(--page); color:var(--text); font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:16px; line-height:1.7; }
+    a { color:var(--link); text-underline-offset:3px; }
+    a:hover { text-decoration-thickness:2px; }
+    a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid var(--brand); outline-offset:4px; }
+    .skip-link { position:absolute; top:-100px; left:16px; padding:10px 16px; background:var(--paper); z-index:2; }
+    .skip-link:focus { top:12px; }
+    .masthead { max-width:1330px; margin:auto; padding:52px 40px 32px; }
+    .eyebrow { margin:0 0 12px; color:var(--brand); text-transform:uppercase; letter-spacing:.12em; font-weight:650; font-size:12px; }
+    h1 { max-width:950px; margin:0; font-size:clamp(28px,3.8vw,44px); line-height:1.15; letter-spacing:-.035em; }
+    .subtitle { margin:16px 0 0; color:var(--muted); max-width:760px; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:24px; }
+    button,.action { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:8px 14px; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--text); font:inherit; font-size:14px; text-decoration:none; cursor:pointer; }
+    .action.primary { color:var(--paper); background:var(--brand); border-color:var(--brand); }
+    .layout { display:grid; grid-template-columns:245px minmax(0,1fr); align-items:start; gap:32px; max-width:1330px; padding:0 40px 60px; margin:auto; }
+    .sidebar { position:sticky; top:24px; max-height:calc(100vh - 48px); overflow:auto; padding-right:8px; }
+    .sidebar summary { font-size:14px; font-weight:650; padding:8px 0 12px; cursor:pointer; }
+    .sidebar nav ol { list-style:none; padding:0; margin:0; }
+    .sidebar nav li { margin:0; }
+    .sidebar nav a { display:block; padding:7px 10px; color:var(--muted); font-size:13px; line-height:1.5; text-decoration:none; border-left:2px solid transparent; }
+    .sidebar nav a:hover,.sidebar nav a:focus-visible { color:var(--brand); background:var(--soft); border-left-color:var(--brand); }
+    main { min-width:0; padding:38px 42px 46px; background:var(--paper); border:1px solid var(--line); border-radius:14px; }
+    main > p:first-child { margin-top:0; }
+    h2 { margin:46px 0 18px; padding-top:20px; border-top:1px solid var(--line); font-size:25px; line-height:1.3; letter-spacing:-.02em; }
+    h3 { margin:30px 0 14px; font-size:19px; line-height:1.4; }
+    p { margin:0 0 16px; }
+    ul,ol { padding-left:25px; margin:0 0 20px; }
+    li { padding-left:3px; margin:7px 0; }
+    li > p { margin:0; }
+    strong { font-weight:650; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:var(--code); padding:2px 5px; border-radius:4px; overflow-wrap:anywhere; }
+    pre { margin:20px 0; padding:20px 22px; background:var(--code); border:1px solid var(--line); border-radius:9px; overflow:auto; }
+    pre code { display:block; padding:0; background:none; font-size:13px; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .table-wrap { max-width:100%; overflow-x:auto; margin:22px 0 28px; border:1px solid var(--line); border-radius:9px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; line-height:1.6; }
+    th,td { text-align:left; vertical-align:top; padding:13px 15px; border-bottom:1px solid var(--line); }
+    th { background:var(--soft); font-weight:650; }
+    tr:last-child td { border-bottom:0; }
+    tbody tr:nth-child(even) { background:color-mix(in srgb,var(--code) 40%,var(--paper)); }
+    table code { font-size:12px; }
+    blockquote { margin:24px 0; padding:12px 20px; border-left:4px solid var(--brand); background:var(--soft); }
+    .copy-row { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:18px 0 8px; }
+    .copy-status { color:var(--muted); font-size:13px; }
+    footer { max-width:1330px; margin:0 auto; padding:0 40px 40px; color:var(--muted); font-size:13px; }
+    @media(prefers-color-scheme:dark) { :root { --page:#111820; --paper:#18232e; --text:#e6edf5; --muted:#abb9c9; --line:#344555; --brand:#8bd2cc; --soft:#213d41; --code:#202f3d; --link:#9bd3ff; } .action.primary { color:#152c2b; } }
+    @media(max-width:1049px) { .masthead { padding:34px 24px 26px; } .layout { display:block; padding:0 24px 40px; } .sidebar { position:static; max-height:none; overflow:visible; padding:0 0 20px; } .sidebar nav ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px; } main { padding:28px; } footer { padding:0 24px 28px; } }
+    @media(max-width:599px) { .masthead { padding:28px 16px 22px; } .layout { padding:0 12px 28px; } main { padding:24px 18px; border-radius:10px; } .sidebar { padding-left:6px; } .sidebar nav ol { grid-template-columns:1fr; } h2 { font-size:22px; } th,td { min-width:125px; padding:11px 12px; } pre { padding:15px; } footer { padding:0 18px 24px; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+    @media print { :root { color-scheme:light; --page:#fff; --paper:#fff; --text:#111; --muted:#333; --line:#bbb; --soft:#f0f3f4; --code:#f3f3f3; --link:#111; } @page { margin:17mm 15mm; } body { background:#fff; font-size:10pt; } .skip-link,.actions,.sidebar,.copy-row,footer { display:none!important; } .masthead { padding:0 0 16pt; } .eyebrow { font-size:8pt; } h1 { font-size:27pt; } .subtitle { margin-top:10pt; } .layout { display:block; padding:0; } main { padding:0; border:0; border-radius:0; } h2 { font-size:17pt; margin-top:22pt; } h3 { font-size:13pt; } h2,h3 { break-after:avoid; } table { font-size:8pt; } th,td { min-width:0; padding:6pt; } tr { break-inside:avoid; } .table-wrap { overflow:visible; border:0; border-radius:0; } thead { display:table-header-group; } pre { white-space:pre-wrap; } a { text-decoration:none; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#prd-content">Skip to document</a>
+  <header class="masthead">
+    <p class="eyebrow">Product specification · Version 0.1</p>
+    <h1>Geometry Lab — Product Requirements Document</h1>
+    <p class="subtitle">California mathematics standards, interactive 3D lessons, and a practical implementation plan for Codex.</p>
+    <div class="actions">
+      <a class="action primary" id="jump-prompt" href="#section-18">Codex starting prompt</a>
+      <a class="action" id="jump-standards" href="#section-4">California standards</a>
+      <button type="button" id="print-document">Print / Save PDF</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <details id="contents-disclosure">
+        <summary>Contents</summary>
+        <nav id="doc-toc" aria-label="Document sections"><ol><li><a href="#section-1">1. Implementation contract</a></li><li><a href="#section-2">2. Problem and product hypothesis</a></li><li><a href="#section-3">3. Users and initial use cases</a></li><li><a href="#section-4">4. California standards and level progression</a></li><li><a href="#section-5">5. Learning outcomes</a></li><li><a href="#section-6">6. Release priorities</a></li><li><a href="#section-7">7. Product experience and navigation</a></li><li><a href="#section-8">8. P0 lesson specifications</a></li><li><a href="#section-9">9. Initial content inventory</a></li><li><a href="#section-10">10. Functional requirements and acceptance criteria</a></li><li><a href="#section-11">11. Mathematical and rendering invariants</a></li><li><a href="#section-12">12. Interaction, accessibility, and quality requirements</a></li><li><a href="#section-13">13. Recommended technical design</a></li><li><a href="#section-14">14. Data and measurement</a></li><li><a href="#section-15">15. Verification and release gates</a></li><li><a href="#section-16">16. Four-week delivery sequence</a></li><li><a href="#section-17">17. Risks and design responses</a></li><li><a href="#section-18">18. Codex starting prompt</a></li><li><a href="#section-19">19. Sources</a></li></ol></nav>
+      </details>
+    </aside>
+    <main id="prd-content"><p><strong>Version:</strong> 0.1 · <strong>Prepared:</strong> November 30, 2026<br>
+<strong>Student product owner:</strong> Liam Sood<br>
+<strong>Purpose:</strong> A specification that Codex can use to begin implementation.<br>
+<strong>Release target:</strong> A usable first version in approximately four weeks.<br>
+<strong>Primary audience:</strong> Students exploring grade 5 volume and selected grade 6 surface-area concepts.<br>
+<strong>Product promise:</strong> Make the inside and outside of a three-dimensional object understandable through manipulation, prediction, and explanation.</p>
+<h2 id="section-1">1. Implementation contract</h2>
+<p>Build the P0 requirements in this document. P1 and P2 describe future work and must not become extra requirements for the initial release.</p>
+<p>Start with one complete lesson, including feedback and tests, before building the other lessons. A working lesson is more valuable than several unfinished scenes.</p>
+<p>The first release contains:</p>
+<ol type="1">
+<li>A small rectangle-area warm-up.</li>
+<li>Three core lessons containing 12 scored challenges in total.</li>
+<li>A short scaling exploration containing two unscored prompts.</li>
+<li>A shared, mathematically correct 3D rectangular-prism model.</li>
+<li>Local progress, a local practice summary, and a standards information page.</li>
+</ol>
+<p>This is a focused learning tool. It does not represent a complete California mathematics course, a standardized assessment, or evidence of grade-level mastery.</p>
+<h2 id="section-2">2. Problem and product hypothesis</h2>
+<p><strong>Problem hypothesis:</strong> Some students can apply a volume or surface-area formula while still confusing what is being measured. A drawing can conceal cubes, make a face look smaller through perspective, or leave the relationship between a solid and its net unclear.</p>
+<p>Geometry Lab gives students ways to inspect those relationships directly:</p>
+<ul>
+<li>Fill a prism with unit cubes and inspect hidden layers.</li>
+<li>Relate a rectangular base to the number of cubes in one layer.</li>
+<li>Unfold a closed box into its six faces.</li>
+<li>Compare changes in dimensions, outside area, and inside volume.</li>
+</ul>
+<p>The learning cycle is <strong>predict → explore → explain → check</strong>. The product must teach through the interaction and feedback; a rotating object beside a formula is insufficient.</p>
+<h2 id="section-3">3. Users and initial use cases</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">User</th>
+<th scope="col">Need</th>
+<th scope="col">First useful experience</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Grade 4 learner exploring ahead</td>
+<td>Connect a familiar flat rectangle to a layer of cubes</td>
+<td>Count the squares in a base, then inspect one layer</td>
+</tr>
+<tr class="even">
+<td>Grade 5 learner</td>
+<td>Understand cubic units and multiplication of dimensions</td>
+<td>Predict how many cubes fill a box and reveal its layers</td>
+</tr>
+<tr class="odd">
+<td>Grade 6 learner</td>
+<td>Connect a solid's faces to a net and surface area</td>
+<td>Unfold a box and account for all six face areas</td>
+</tr>
+<tr class="even">
+<td>Parent or tutor</td>
+<td>See what the learner attempted and where help was needed</td>
+<td>Review a plain-language summary on the same device</td>
+</tr>
+<tr class="odd">
+<td>Liam as the author</td>
+<td>Improve an experience using actual learner observations</td>
+<td>Change a confusing label, hint, or interaction after a pilot</td>
+</tr>
+</tbody>
+</table>
+</div><p>Initial use is individual practice or an adult-guided session of approximately 10–15 minutes. Students can explore lessons in any order; recommended levels do not lock content.</p>
+<h2 id="section-4">4. California standards and level progression</h2>
+<h3 id="41-basis-and-alignment-rules">4.1 Basis and alignment rules</h3>
+<p>The curriculum reference is the California Department of Education's <strong>California Common Core State Standards: Mathematics</strong>, adopted in 2010 and modified in 2013. CDE's resource page separately links the 2023 Mathematics Framework as implementation guidance. Sources were checked November 30, 2026. <a href="https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf">S0</a> <a href="https://www.cde.ca.gov/re/cc/mathresources.asp">S1</a></p>
+<p>The descriptions below are concise paraphrases. The lesson sequence, release priorities, and interactions are product decisions, not a sequence prescribed by California.</p>
+<p>Use these coverage labels consistently:</p>
+<ul>
+<li><strong>Targeted practice:</strong> The release includes tasks addressing the stated idea; this does not assert comprehensive coverage or mastery.</li>
+<li><strong>Subset:</strong> The release addresses only the explicitly identified part of a standard.</li>
+<li><strong>Preview/enrichment:</strong> An accessible exploration of an idea formally addressed at a later level.</li>
+<li><strong>Planned:</strong> No implemented coverage in this release.</li>
+</ul>
+<h3 id="42-grade-and-course-roadmap">4.2 Grade and course roadmap</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Level</th>
+<th scope="col">Relevant California standard</th>
+<th scope="col">Intended learning focus</th>
+<th scope="col">Release status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Grade 4 bridge</td>
+<td><a href="https://www2.cde.ca.gov/cacs/id/web/390">4.MD.3</a></td>
+<td>Rectangle area and perimeter in problems</td>
+<td>P0 subset: rectangle area only; perimeter and unknown-side problems are planned</td>
+</tr>
+<tr class="even">
+<td>Grade 5 foundation</td>
+<td><a href="https://www2.cde.ca.gov/cacs/math?page=14">5.MD.3.a–b</a></td>
+<td>Meaning of a cubic unit and packing without gaps or overlaps</td>
+<td>P0 targeted practice</td>
+</tr>
+<tr class="odd">
+<td>Grade 5 measurement</td>
+<td><a href="https://www2.cde.ca.gov/cacs/id/web/426">5.MD.4</a></td>
+<td>Volume measured through unit-cube counts</td>
+<td>P0 subset: centimeter-cube examples; other unit contexts are planned</td>
+</tr>
+<tr class="even">
+<td>Grade 5 structure</td>
+<td><a href="https://www2.cde.ca.gov/cacs/id/web/427">5.MD.5.a</a></td>
+<td>Connect cube packing, products, and base area times height</td>
+<td>P0 targeted practice, including regrouping the three factors</td>
+</tr>
+<tr class="odd">
+<td>Grade 5 application</td>
+<td><a href="https://www2.cde.ca.gov/cacs/id/web/428">5.MD.5.b</a></td>
+<td>Use rectangular-prism volume formulas in context</td>
+<td>P0 targeted practice with whole-number dimensions</td>
+</tr>
+<tr class="even">
+<td>Grade 5 extension</td>
+<td><a href="https://www2.cde.ca.gov/cacs/id/web/429">5.MD.5.c</a></td>
+<td>Add volumes of two nonoverlapping rectangular prisms</td>
+<td>P1 planned</td>
+</tr>
+<tr class="odd">
+<td>Grade 6 volume</td>
+<td><a href="https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf">6.G.2</a></td>
+<td>Fractional edge lengths, appropriately sized small cubes, and volume</td>
+<td>P1 planned; whole-number tasks do not establish this alignment</td>
+</tr>
+<tr class="even">
+<td>Grade 6 surface area</td>
+<td><a href="https://www2.cde.ca.gov/cacs/id/web/467">6.G.4</a></td>
+<td>Nets and surface area, including rectangular and triangular faces</td>
+<td>P0 subset: closed rectangular prisms; triangle-based nets are P1</td>
+</tr>
+<tr class="odd">
+<td>Grade 7 sections</td>
+<td><a href="https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf">7.G.3</a></td>
+<td>Identify flat shapes produced by plane sections of solids</td>
+<td>P2 planned</td>
+</tr>
+<tr class="even">
+<td>Grade 7 application</td>
+<td><a href="https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf">7.G.6</a></td>
+<td>Solve area, surface-area, and volume problems with composed objects</td>
+<td>P2 planned; a box-only lesson is insufficient for broad coverage</td>
+</tr>
+<tr class="odd">
+<td>Grade 8 solids</td>
+<td><a href="https://www2.cde.ca.gov/cacs/id/web/540">8.G.9</a></td>
+<td>Volume problems with cylinders, cones, and spheres</td>
+<td>P2 planned</td>
+</tr>
+<tr class="even">
+<td>Higher mathematics: Geometry / integrated pathway</td>
+<td><a href="https://www2.cde.ca.gov/cacs/id/web/835">G-GMD.5, California addition</a></td>
+<td>Linear scaling and the corresponding area and volume factors</td>
+<td>P0 preview/enrichment for younger learners; formal course-level tasks are planned</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Important distinctions:</strong></p>
+<ol type="1">
+<li>General 3D volume is not presented as a grade 4 requirement. The grade 4 entry experience is a bridge from rectangle area.</li>
+<li>Fractional dimensions belong in the grade 6 extension; enabling decimal sliders alone does not address the small-cube reasoning in 6.G.2.</li>
+<li>A rectangular-box net addresses a subset of 6.G.4. The standard also includes triangular faces.</li>
+<li>The initial scaling exploration introduces a higher-math California idea. It is not labeled a required grade 5 outcome. CDE lists the linked G-GMD.5 record under Math II with a grade range of 8–12; placement depends on the student's course pathway. <a href="https://www2.cde.ca.gov/cacs/id/web/835">S10</a></li>
+<li>Slicing to inspect existing cube layers in P0 is a viewing aid. Do not advertise that feature as implementation of grade 7 plane-section tasks.</li>
+</ol>
+<h3 id="43-mathematical-practices">4.3 Mathematical practices</h3>
+<p>The following practices guide the design; this is not a claim to assess all aspects of them. <a href="https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf">S0</a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Practice</th>
+<th scope="col">Product behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MP.1: Reason through a problem</td>
+<td>Students predict, inspect, and revise</td>
+</tr>
+<tr class="even">
+<td>MP.3: Explain and examine reasoning</td>
+<td>Students compare a short explanation with their own thinking</td>
+</tr>
+<tr class="odd">
+<td>MP.4: Model a situation</td>
+<td>A package or container problem connects quantities to a solid</td>
+</tr>
+<tr class="even">
+<td>MP.5: Choose and use tools</td>
+<td>Students can inspect layers or a net when useful</td>
+</tr>
+<tr class="odd">
+<td>MP.6: Communicate precisely</td>
+<td>Length, area, and volume retain distinct units</td>
+</tr>
+<tr class="even">
+<td>MP.7: Notice structure</td>
+<td>Equal layers and pairs of faces become visible</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="section-5">5. Learning outcomes</h2>
+<p>After the corresponding core lesson, the learner should have practiced these actions:</p>
+<ol type="1">
+<li>Identify a 1 cm × 1 cm × 1 cm cube as representing 1 cm³.</li>
+<li>Count the full set of cubes in a rectangular prism, including cubes hidden from the initial view.</li>
+<li>Explain volume using cubes per layer and the number of layers.</li>
+<li>Relate <code>L × W × H</code> to <code>(base area) × H</code> for a right rectangular prism.</li>
+<li>Account for six faces when finding the surface area of a closed rectangular box.</li>
+<li>Distinguish measuring a face in cm² from measuring a solid in cm³.</li>
+</ol>
+<p>The enrichment exploration asks learners to notice how uniform scaling differs from changing just one dimension. It does not require younger students to use exponent notation.</p>
+<h2 id="section-6">6. Release priorities</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Priority</th>
+<th scope="col">Included work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>P0: first release</strong></td>
+<td>Shared prism scene; labeled dimension controls; cube filling and layer inspection; one correct foldable net; 12 core challenges; two scaling prompts; authored feedback; local progress; accessible text/2D alternatives; standards page</td>
+</tr>
+<tr class="even">
+<td><strong>P1: next increment</strong></td>
+<td>Two-prism composite volumes; fractional dimensions and rational arithmetic; triangular-prism/pyramid nets; more than one valid net; other measurement-unit contexts; additional practice variants</td>
+</tr>
+<tr class="odd">
+<td><strong>P2: later roadmap</strong></td>
+<td>Grade 7 cross-sections and composed objects; grade 8 curved solids; formal higher-math scaling tasks; optional educator authoring and shared assignments</td>
+</tr>
+</tbody>
+</table>
+</div><p>Exclude from P0: accounts, a backend database, AI-generated questions or tutoring, classroom rosters, public profiles, leaderboards, payments, CAD imports/exports, freeform solid modeling, a physics engine, AR/VR, and 3D printing. Do not build placeholder screens for these features.</p>
+<h2 id="section-7">7. Product experience and navigation</h2>
+<h3 id="71-screens">7.1 Screens</h3>
+<p><strong>Home / lesson selection</strong></p>
+<ul>
+<li>Lead with “See the inside. Understand the outside.”</li>
+<li>Show three core lesson cards and one enrichment card.</li>
+<li>Use concept names as the primary labels. Recommended grades appear as secondary guidance.</li>
+<li>Show local completion, with a clear statement that it belongs to this browser.</li>
+<li>Offer an optional area warm-up and a link to “For parents and teachers.”</li>
+</ul>
+<p><strong>Lesson workspace</strong></p>
+<ul>
+<li>A clear task prompt, one main visual, controls, and a response area.</li>
+<li>Desktop: visual and controls can sit beside the task panel.</li>
+<li>Narrow screens: prompt → visual → controls → response; no horizontal scrolling.</li>
+<li>A reset-view control is separate from resetting the problem.</li>
+<li>Keep standard codes and implementation terminology out of the student task flow.</li>
+</ul>
+<p><strong>Practice summary</strong></p>
+<ul>
+<li>Challenges completed, first-attempt results, retries, and hints used.</li>
+<li>Short concept labels such as “counting hidden cubes” and “including opposite faces.”</li>
+<li>Distinguish “completed with help” from “correct on the first attempt.”</li>
+<li>Avoid grades, percent mastery, percentile ranks, or claims of standards proficiency.</li>
+</ul>
+<p><strong>For parents and teachers</strong></p>
+<ul>
+<li>Explain intended audience, topic scope, exact standards mappings, and coverage limits.</li>
+<li>Link the official sources.</li>
+<li>Explain local-only progress and provide a clear-progress action.</li>
+</ul>
+<h3 id="72-learning-state-flow">7.2 Learning state flow</h3>
+<p>Each scored challenge follows these states:</p>
+<ol type="1">
+<li><strong>Predict:</strong> Present the problem and accept a response. Helpful visual manipulation is allowed, but computed answers are hidden.</li>
+<li><strong>Explore:</strong> After submission, guide the learner toward an appropriate visual action. Hints can be requested before submission and are recorded.</li>
+<li><strong>Explain:</strong> Present an authored explanation connected to the actual dimensions or selected faces.</li>
+<li><strong>Check / continue:</strong> Let the learner revise, inspect a worked solution, or move on. Seeing a solution records assisted completion rather than an independent correct response.</li>
+</ol>
+<p>Do not trap students in an endless retry loop. In free exploration, quantities may update immediately; scored prediction tasks must not reveal their answers through a neighboring readout, accessible label, or hidden text.</p>
+<h2 id="section-8">8. P0 lesson specifications</h2>
+<h3 id="81-optional-warm-up-from-a-rectangle-to-a-layer">8.1 Optional warm-up: From a rectangle to a layer</h3>
+<p><strong>Level:</strong> Grade 4 bridge, subset of 4.MD.3.</p>
+<ul>
+<li>Show a flat 3 cm × 2 cm rectangle tiled with six 1 cm² squares.</li>
+<li>Allow the learner to vary its two whole-number side lengths.</li>
+<li>Relate the squares to the base footprint of a one-cube-high prism.</li>
+<li>Explicitly distinguish the base's area, in cm², from a layer's volume, in cm³.</li>
+<li>This warm-up is unscored and can be skipped.</li>
+</ul>
+<h3 id="82-lesson-a-build-and-count">8.2 Lesson A: Build and Count</h3>
+<p><strong>Level:</strong> Grade 5. <strong>Targets:</strong> 5.MD.3.a–b; selected metric examples for 5.MD.4.</p>
+<p><strong>Central question:</strong> How much three-dimensional space does this box contain?</p>
+<p>Required interactions:</p>
+<ul>
+<li>Rotate the prism and choose front, top, or side views through labeled buttons.</li>
+<li>Display the outline of a rectangular container and cubes positioned within it.</li>
+<li>Add a complete layer or remove a complete layer; individual drag-and-drop cubes are not required.</li>
+<li>Inspect a chosen layer or reveal an expanded view of the existing layers.</li>
+<li>Show that the final model has no missing cells or overlapping cubes.</li>
+<li>Reveal a textual cube count only at the appropriate feedback stage.</li>
+</ul>
+<p>An expanded-layer view is a visual separation of existing cubes. It must not change the measured volume or imply that empty space between separated layers is part of the solid.</p>
+<h3 id="83-lesson-b-layers-to-volume">8.3 Lesson B: Layers to Volume</h3>
+<p><strong>Level:</strong> Grade 5. <strong>Targets:</strong> 5.MD.5.a–b.</p>
+<p><strong>Central question:</strong> Why does multiplying the three dimensions count all the cubes?</p>
+<p>Required interactions:</p>
+<ul>
+<li>Set <code>L</code>, <code>W</code>, and <code>H</code> using linked sliders and labeled numeric fields.</li>
+<li>Highlight the base array and one layer.</li>
+<li>Step through or select the number of layers.</li>
+<li>After prediction, connect cubes per layer, number of layers, and total volume.</li>
+<li>Show both <code>V = L × W × H</code> and <code>V = B × H</code>, where <code>B</code> means base area.</li>
+<li>Include a task connecting <code>(L × W) × H</code> with <code>L × (W × H)</code> for the same object.</li>
+</ul>
+<p>Default dimensions are whole numbers from 1 through 8. Explain the meaning of each factor before using the formula as a shortcut.</p>
+<h3 id="84-lesson-c-unfold-and-wrap">8.4 Lesson C: Unfold and Wrap</h3>
+<p><strong>Level:</strong> Grade 6. <strong>Target:</strong> Rectangular-prism subset of 6.G.4.</p>
+<p><strong>Central question:</strong> How much material covers the outside of this closed box?</p>
+<p>Required interactions:</p>
+<ul>
+<li>Select a face through either the 3D scene or a corresponding text button.</li>
+<li>Identify opposite face pairs using labels as well as color.</li>
+<li>Unfold and refold one mathematically correct, predefined box net.</li>
+<li>Link each flat face to its original face and dimensions.</li>
+<li>Show each face area and their sum after the prediction stage.</li>
+<li>Keep the total surface area invariant while folding or rotating.</li>
+</ul>
+<p>Use a closed, ideal box. Ignore seams, tabs, overlap of wrapping material, wall thickness, and manufacturing waste. The task copy must make these assumptions clear when they affect the context.</p>
+<p>All six faces must be accounted for, including faces currently hidden by the camera. Do not substitute a perimeter calculation, projected screen area, or the area of only the visible faces.</p>
+<h3 id="85-enrichment-bigger-box-different-growth">8.5 Enrichment: Bigger Box, Different Growth</h3>
+<p><strong>Level:</strong> Optional exploration for grade 5–6 users; preview of California G-GMD.5.</p>
+<ul>
+<li>Compare a fixed original cube of side 2 cm with a scaled cube.</li>
+<li>Offer uniform scale factors 1, 2, and 3. The derived edge lengths remain whole numbers.</li>
+<li>Keep both objects in one common visual scale; do not automatically resize each to fill its own viewport.</li>
+<li>Show length, surface area, and volume comparisons after a prediction.</li>
+<li>Add a second example in which only one dimension of a rectangular prism doubles.</li>
+<li>Explain the difference with words and the model; exponent notation can be an optional expansion.</li>
+</ul>
+<p>The two prompts are exploratory. Record participation, not a course-level mastery result.</p>
+<h2 id="section-9">9. Initial content inventory</h2>
+<p>These are the required seed challenges. Wording can be improved after learner feedback, but the underlying mathematical facts and standard mappings must remain correct.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">ID</th>
+<th scope="col">Lesson / target</th>
+<th scope="col">Prompt specification</th>
+<th scope="col">Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A01</td>
+<td>Unit meaning; 5.MD.3.a</td>
+<td>Identify the volume represented by a 1 × 1 × 1 cm cube</td>
+<td>1 cm³</td>
+</tr>
+<tr class="even">
+<td>A02</td>
+<td>Hidden cubes; 5.MD.3.b, 5.MD.4</td>
+<td>Count all cubes in a 2 × 2 × 2 cm prism</td>
+<td>8 cubes; 8 cm³</td>
+</tr>
+<tr class="odd">
+<td>A03</td>
+<td>One layer; 5.MD.4</td>
+<td>Count cubes in a 3 × 2 × 1 cm prism</td>
+<td>6 cubes; 6 cm³</td>
+</tr>
+<tr class="even">
+<td>A04</td>
+<td>Packing; 5.MD.3.b</td>
+<td>Fill a 2 × 2 × 2 cm outline using two complete layers</td>
+<td>Two layers, 4 cubes each; 8 cm³</td>
+</tr>
+<tr class="odd">
+<td>B01</td>
+<td>Base and layer; 5.MD.5.a</td>
+<td>Find the base area for a 3 × 2 cm base, then relate it to a one-cube-high layer</td>
+<td>6 cm²; 6 cubes in the layer</td>
+</tr>
+<tr class="even">
+<td>B02</td>
+<td>Repeated layers; 5.MD.5.a</td>
+<td>Predict volume for a 3 × 2 × 4 cm prism</td>
+<td>24 cm³</td>
+</tr>
+<tr class="odd">
+<td>B03</td>
+<td>Factor grouping; 5.MD.5.a</td>
+<td>Choose the statement correctly relating <code>(3 × 2) × 4</code> and <code>3 × (2 × 4)</code> to one prism</td>
+<td>Both count 24 unit cubes</td>
+</tr>
+<tr class="even">
+<td>B04</td>
+<td>Context; 5.MD.5.b</td>
+<td>Find capacity for a container with internal dimensions 5 × 2 × 3 cm; ignore wall thickness</td>
+<td>30 cm³</td>
+</tr>
+<tr class="odd">
+<td>C01</td>
+<td>Face inventory; 6.G.4 subset</td>
+<td>Identify how many rectangular faces belong in the net of a closed rectangular box</td>
+<td>6 faces</td>
+</tr>
+<tr class="even">
+<td>C02</td>
+<td>Face areas; 6.G.4 subset</td>
+<td>Find all face areas for a 3 × 2 × 1 cm box and sum them</td>
+<td>6, 6, 3, 3, 2, 2 cm²; total 22 cm²</td>
+</tr>
+<tr class="odd">
+<td>C03</td>
+<td>Surface area; 6.G.4 subset</td>
+<td>Find material area for a closed 4 × 3 × 2 cm box</td>
+<td>52 cm²</td>
+</tr>
+<tr class="even">
+<td>C04</td>
+<td>Compare packages; 6.G.4 subset</td>
+<td>Compare closed 4 × 3 × 2 and 6 × 2 × 2 cm boxes of equal volume</td>
+<td>Both 24 cm³; areas 52 and 56 cm²; first uses less ideal material</td>
+</tr>
+<tr class="odd">
+<td>E01</td>
+<td>Uniform scaling preview</td>
+<td>Double every edge of the 2 cm cube</td>
+<td>New edge 4 cm; area 96 cm² versus 24; volume 64 cm³ versus 8</td>
+</tr>
+<tr class="even">
+<td>E02</td>
+<td>One-edge contrast</td>
+<td>Change a 2 × 3 × 4 cm prism to 4 × 3 × 4 cm</td>
+<td>Volume 24 → 48 cm³; area 52 → 80 cm²; this is not uniform doubling</td>
+</tr>
+</tbody>
+</table>
+</div><p>Compound tasks are stored as short substeps with separate expected quantities. A lesson has four challenge cards, even when a card has more than one response. Completion requires the required substeps, not merely opening the scene.</p>
+<h3 id="91-feedback-and-explanations">9.1 Feedback and explanations</h3>
+<p>Use deterministic, authored feedback. Examples:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Observed response or action</th>
+<th scope="col">Feedback direction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Counts only cubes visible from the camera</td>
+<td>Reveal one hidden layer and ask whether the object contains more cubes than the visible ones</td>
+</tr>
+<tr class="even">
+<td>Adds three edge lengths for a volume task</td>
+<td>Highlight the base array, then the repeated layers</td>
+</tr>
+<tr class="odd">
+<td>Uses a correct number with cm² for a volume answer</td>
+<td>Explain that square units cover a surface and cubic units fill space</td>
+</tr>
+<tr class="even">
+<td>Counts only three faces</td>
+<td>Match the visible faces with the three opposite faces in the net</td>
+</tr>
+<tr class="odd">
+<td>Omits one opposite-face pair</td>
+<td>Highlight that specific pair and show it in the face list</td>
+</tr>
+<tr class="even">
+<td>Assumes doubling every edge doubles volume</td>
+<td>Compare the number of cubes along all three directions</td>
+</tr>
+</tbody>
+</table>
+</div><p>Do not infer a misconception from a number alone when several explanations are possible. If a response does not match a known pattern, use a general visual hint. Free-text explanations may be offered as reflection, but are not automatically scored as correct or incorrect.</p>
+<p>Each challenge requires a prompt, an initial scene, expected response logic, two graduated hints, a worked explanation, and a relevant standards reference. Liam should review the wording and explanations; an adult or educator should check mathematical accuracy before a student pilot.</p>
+<h2 id="section-10">10. Functional requirements and acceptance criteria</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">ID</th>
+<th scope="col">Requirement</th>
+<th scope="col">Acceptance criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FR-01</td>
+<td>Shared dimension state</td>
+<td>A committed dimension change updates the object, dimension labels, face areas, and volume from the same state</td>
+</tr>
+<tr class="even">
+<td>FR-02</td>
+<td>Valid inputs</td>
+<td>Empty, nonfinite, fractional, zero, negative, and out-of-range geometry inputs show a clear validation message; the last valid scene remains visible</td>
+</tr>
+<tr class="odd">
+<td>FR-03</td>
+<td>Camera independence</td>
+<td>Rotation and camera changes never alter dimensions, counts, or answers</td>
+</tr>
+<tr class="even">
+<td>FR-04</td>
+<td>Cube representation</td>
+<td>A fully filled whole-number prism contains exactly <code>L × W × H</code> modeled unit cubes; display gaps used for visibility do not change mathematical measurements</td>
+</tr>
+<tr class="odd">
+<td>FR-05</td>
+<td>Layer inspection</td>
+<td>Revealing or separating layers preserves cube identity, total count, and physical dimensions</td>
+</tr>
+<tr class="even">
+<td>FR-06</td>
+<td>Correct net</td>
+<td>Fully unfolded faces form one connected, nonoverlapping net; fully folded faces reconstruct the original prism</td>
+</tr>
+<tr class="odd">
+<td>FR-07</td>
+<td>Face identity</td>
+<td>The same face keeps its ID, dimensions, and label throughout folding and camera motion</td>
+</tr>
+<tr class="even">
+<td>FR-08</td>
+<td>Answer handling</td>
+<td>Numeric and choice responses are checked against derived mathematical results; valid wrong answers receive feedback; malformed inputs do not consume an attempt</td>
+</tr>
+<tr class="odd">
+<td>FR-09</td>
+<td>Units</td>
+<td>Numerical answers requiring units are assessed for both value and unit; unit mistakes receive specific feedback</td>
+</tr>
+<tr class="even">
+<td>FR-10</td>
+<td>Prediction integrity</td>
+<td>Answer quantities remain hidden in both the visual and accessible output until a submission, hint, or worked-solution action permits revealing them</td>
+</tr>
+<tr class="odd">
+<td>FR-11</td>
+<td>Local progress</td>
+<td>Refresh preserves completed substeps, attempts, hint use, and the next unfinished challenge when browser storage is available</td>
+</tr>
+<tr class="even">
+<td>FR-12</td>
+<td>Storage failure</td>
+<td>Storage denial, corrupt saved data, or an incompatible schema cannot prevent a lesson from running; show that progress is temporary when necessary</td>
+</tr>
+<tr class="odd">
+<td>FR-13</td>
+<td>Reset actions</td>
+<td>Reset view changes only the camera; reset problem returns the current task to its initial scene; clear progress requires confirmation</td>
+</tr>
+<tr class="even">
+<td>FR-14</td>
+<td>Route integrity</td>
+<td>A direct link to an implemented lesson works; unknown lesson IDs show a useful recovery screen</td>
+</tr>
+<tr class="odd">
+<td>FR-15</td>
+<td>Standards scope</td>
+<td>The information page distinguishes targeted practice, subsets, preview, and planned content using the table in section 4</td>
+</tr>
+<tr class="even">
+<td>FR-16</td>
+<td>No scene-only tasks</td>
+<td>Every core learning task has labeled controls and a text or 2D alternative for the essential mathematical interaction</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="section-11">11. Mathematical and rendering invariants</h2>
+<h3 id="111-model-conventions">11.1 Model conventions</h3>
+<ul>
+<li><code>L</code> = length, <code>W</code> = width, <code>H</code> = height.</li>
+<li>In the 3D scene, use <code>x = L</code>, <code>y = H</code>, <code>z = W</code>. Keep those meanings stable during orbiting.</li>
+<li>A default cube has side 1 cm and volume 1 cm³.</li>
+<li>P0 core dimensions are whole numbers from 1 to 8, inclusive: at most 512 unit cubes.</li>
+<li>A cube is a special rectangular prism, not a separate inconsistent measurement model.</li>
+<li>All measurements come from the mathematical state, never from projected pixel lengths or camera geometry.</li>
+</ul>
+<p>For a closed right rectangular prism:</p>
+<pre class="text"><code>baseArea = L * W
+volume = L * W * H = baseArea * H
+surfaceArea = 2 * (L * W + L * H + W * H)
+
+top / bottom: each L * W
+front / back: each L * H
+left / right: each W * H</code></pre>
+<p>For a uniform scale factor <code>k &gt; 0</code>:</p>
+<pre class="text"><code>newLength = k * oldLength
+newArea = k^2 * oldArea
+newVolume = k^3 * oldVolume</code></pre>
+<p>The scaling relationships apply only when every corresponding linear dimension is multiplied by <code>k</code>. Changing only one dimension is a different operation.</p>
+<h3 id="112-net-implementation">11.2 Net implementation</h3>
+<p>Use a predefined face-adjacency tree with hinges along actual shared edges. Do not implement a freeform net generator in P0. Faces remain rigid rectangles throughout the transition. A top face attached through another moving face must follow that parent's transform.</p>
+<p>The 2D/text net and 3D foldable net share the same face IDs and dimensions. Fold progress changes presentation state only, not the solid's measurement state. A text list of all six faces remains available even when the 3D view hides some faces.</p>
+<h3 id="113-future-fraction-model">11.3 Future fraction model</h3>
+<p>When P1 fractional dimensions are implemented, use exact rational values for educational calculations. Distinguish the count of small cubes from the volume in the original cubic unit.</p>
+<p>Example: a <code>1.5 × 2 × 0.5</code> unit prism can contain 12 cubes with side <code>1/2</code> unit. Each small cube has volume <code>1/8</code> cubic unit, so total volume is <code>12 × 1/8 = 1.5</code> cubic units. A small cube with half-unit edges must never be labeled half a cubic unit.</p>
+<p>For composite solids, add component volumes only when the modeled interiors do not overlap. Composite surface area must remove shared internal faces; that is separate future work.</p>
+<h2 id="section-12">12. Interaction, accessibility, and quality requirements</h2>
+<h3 id="121-interface">12.1 Interface</h3>
+<ul>
+<li>Give the mathematical object most of the lesson space; keep decorative elements modest.</li>
+<li>Show one question or substep at a time.</li>
+<li>Label dimensions and face pairs with text, not color alone.</li>
+<li>Use centimeters consistently in P0; there is no unit-conversion control.</li>
+<li>Support mouse, touch, and keyboard. Dragging the object is optional; camera-view buttons provide another route.</li>
+<li>Keep all controls usable at a 360 px viewport and on tablet landscape layouts.</li>
+<li>Preserve normal page scrolling outside the visual; scene gestures must not trap the page.</li>
+</ul>
+<h3 id="122-accessibility">12.2 Accessibility</h3>
+<ul>
+<li>Use semantic labels, visible focus, clear validation, and adequate contrast.</li>
+<li>Provide a DOM summary of dimensions, current layer, and permitted measurement results.</li>
+<li>Expose face selection through ordinary buttons with corresponding text labels.</li>
+<li>Honor reduced-motion settings. Fold/unfold and layer transitions can jump to the requested state rather than animate.</li>
+<li>Supply text and simple 2D representations when WebGL is unavailable or its context is lost. Essential lessons and answer entry must remain usable.</li>
+<li>Announce meaningful state changes after an action; do not announce every animation frame.</li>
+<li>Keep answer-hiding rules consistent across visual and nonvisual presentations.</li>
+</ul>
+<h3 id="123-performance-and-browser-checks">12.3 Performance and browser checks</h3>
+<p>Targets, to be measured during implementation:</p>
+<ul>
+<li>Responsive dimension changes with a target of approximately 100 ms or less for normal updates.</li>
+<li>At least 30 frames per second during a simple orbit on the pilot's available integrated-graphics laptop or tablet.</li>
+<li>Avoid continual rendering while the scene is idle.</li>
+<li>Use instanced cube rendering or another measured approach that handles the 512-cube upper bound.</li>
+<li>Avoid large model downloads, heavy textures, and optional network requests in a lesson.</li>
+<li>Check current Chrome, Edge, Firefox, and Safari where available, including iPad Safari for touch interaction.</li>
+</ul>
+<p>Record the device, browser, viewport, and observed result. An automated desktop-browser pass alone does not establish tablet usability.</p>
+<h2 id="section-13">13. Recommended technical design</h2>
+<p>These are implementation recommendations, not requirements to replace an existing suitable project stack.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Concern</th>
+<th scope="col">Starting choice</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Application</td>
+<td>React + TypeScript + Vite</td>
+</tr>
+<tr class="even">
+<td>3D rendering</td>
+<td>Three.js through React Three Fiber; use Drei selectively</td>
+</tr>
+<tr class="odd">
+<td>Net and fallback views</td>
+<td>SVG plus ordinary DOM controls</td>
+</tr>
+<tr class="even">
+<td>State</td>
+<td>React state or a small reducer; avoid extra state infrastructure initially</td>
+</tr>
+<tr class="odd">
+<td>Content</td>
+<td>Typed local lesson/challenge data</td>
+</tr>
+<tr class="even">
+<td>Persistence</td>
+<td>Versioned localStorage with a nonpersistent fallback</td>
+</tr>
+<tr class="odd">
+<td>Unit and component tests</td>
+<td>Vitest and React Testing Library</td>
+</tr>
+<tr class="even">
+<td>Browser tests</td>
+<td>Playwright for the main learner flows</td>
+</tr>
+<tr class="odd">
+<td>Deployment shape</td>
+<td>Static application; deployment is a separate implementation decision</td>
+</tr>
+</tbody>
+</table>
+</div><p>Consult current official package documentation and choose compatible stable releases, then commit the dependency lockfile. React Three Fiber's documentation explicitly pairs its major versions with React major versions; do not combine incompatible majors. Vite supports a React/TypeScript starter. <a href="https://r3f.docs.pmnd.rs/getting-started/introduction">T1</a> <a href="https://vite.dev/guide/">T2</a></p>
+<p>Keep pure mathematics separate from rendering and lesson state. Suggested boundaries:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Module</th>
+<th scope="col">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>math/prism</code></td>
+<td>Dimension validation, volume, face dimensions, surface area</td>
+</tr>
+<tr class="even">
+<td><code>math/scaling</code></td>
+<td>Uniform scaling and one-dimension changes</td>
+</tr>
+<tr class="odd">
+<td><code>content/standards</code></td>
+<td>Codes, official links, grade/course, and coverage labels</td>
+</tr>
+<tr class="even">
+<td><code>content/lessons</code></td>
+<td>Prompts, scenes, hints, explanation templates, answer rules</td>
+</tr>
+<tr class="odd">
+<td><code>scene/PrismScene</code></td>
+<td>Solid, unit cubes, dimension labels, camera controls</td>
+</tr>
+<tr class="even">
+<td><code>scene/NetScene</code></td>
+<td>Hinged faces and corresponding 2D net</td>
+</tr>
+<tr class="odd">
+<td><code>lesson/LessonRunner</code></td>
+<td>Challenge and substep state transitions</td>
+</tr>
+<tr class="even">
+<td><code>lesson/AnswerPanel</code></td>
+<td>Numeric/choice entry, units, feedback</td>
+</tr>
+<tr class="odd">
+<td><code>progress/storage</code></td>
+<td>Versioning, validation, persistence, clear/reset</td>
+</tr>
+<tr class="even">
+<td><code>accessibility/ModelSummary</code></td>
+<td>Equivalent text and 2D information</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="131-minimum-content-model">13.1 Minimum content model</h3>
+<p>The exact TypeScript interfaces can evolve, but preserve these fields and separations:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Entity</th>
+<th scope="col">Required fields</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>StandardReference</code></td>
+<td><code>code</code>, <code>sourceUrl</code>, <code>recommendedLevel</code>, <code>coverage</code>, <code>scopeNote</code></td>
+</tr>
+<tr class="even">
+<td><code>PrismModel</code></td>
+<td><code>length</code>, <code>width</code>, <code>height</code>, <code>linearUnit</code></td>
+</tr>
+<tr class="odd">
+<td><code>PresentationState</code></td>
+<td><code>cameraView</code>, <code>visibleLayers</code>, <code>expandedLayers</code>, <code>selectedFaceId</code>, <code>foldProgress</code></td>
+</tr>
+<tr class="even">
+<td><code>Lesson</code></td>
+<td><code>id</code>, <code>title</code>, <code>recommendedLevel</code>, <code>learningGoals</code>, <code>standardReferences</code>, ordered challenges</td>
+</tr>
+<tr class="odd">
+<td><code>Challenge</code></td>
+<td><code>id</code>, <code>scenePreset</code>, <code>prompt</code>, ordered substeps, hints, worked explanation</td>
+</tr>
+<tr class="even">
+<td><code>Substep</code></td>
+<td><code>id</code>, response kind, expected quantity or choice rule, expected unit, feedback rules</td>
+</tr>
+<tr class="odd">
+<td><code>Attempt</code></td>
+<td>challenge/substep IDs, response value or choice, selected unit, correctness, hint count, whether solution was revealed</td>
+</tr>
+<tr class="even">
+<td><code>LocalProgress</code></td>
+<td>schema version, content version, attempt history, completion state, resume location</td>
+</tr>
+</tbody>
+</table>
+</div><p>Expected values should be derived from the shared math model. Independent test fixtures must contain known answers; do not validate a formula by calling that same formula twice.</p>
+<p>No arbitrary expression evaluation is needed. Accept strictly validated finite numeric input and explicit choice IDs. Do not evaluate learner-entered code or arithmetic expressions.</p>
+<h3 id="132-persistence-behavior">13.2 Persistence behavior</h3>
+<ul>
+<li>Save progress locally after a submitted response or completed substep, not on every animation frame.</li>
+<li>Resume the next unfinished substep after refresh.</li>
+<li>Validate stored data before using it; ignore or migrate unsupported versions safely.</li>
+<li>If content revisions change a challenge's meaning, invalidate that challenge's prior completion rather than silently reusing it.</li>
+<li>Provide “Clear this browser's progress” with a confirmation dialog.</li>
+<li>If persistence is unavailable, keep the session usable and show a short “Progress will not be saved” message.</li>
+</ul>
+<h2 id="section-14">14. Data and measurement</h2>
+<h3 id="141-initial-data-boundaries">14.1 Initial data boundaries</h3>
+<p>P0 collects no names, email addresses, birthdays, school names, or student accounts. Progress stays in the browser. There are no third-party analytics, advertising scripts, or remotely stored free-text reflections.</p>
+<p>An adult may take separate, anonymous pilot notes with the learner's permission. Do not add a public feedback form or data-collection backend to satisfy the PRD.</p>
+<h3 id="142-pilot-goals">14.2 Pilot goals</h3>
+<p>These are proposed targets, not existing results:</p>
+<ul>
+<li>Pilot with approximately five willing learners, including at least one learner near grade 5 and one near grade 6 if available.</li>
+<li>Observe whether at least four can complete a core challenge after the brief introduction without an adult operating the controls.</li>
+<li>Record confusing labels, missed controls, reasoning errors, and unnecessary steps.</li>
+<li>Ask for an explanation of one idea before and after the lesson; use the responses to improve the lesson, not to claim causal learning gains.</li>
+<li>Complete at least two documented improvements based on observed use.</li>
+<li>Invite a second session to see whether the revised interaction is easier to use.</li>
+</ul>
+<p>Measure local practice activity: challenges attempted/completed, first-attempt responses, retries, hints, and solution reveals. Report practice results descriptively. Do not turn a few tasks or a small pilot into a grade-level proficiency claim.</p>
+<h2 id="section-15">15. Verification and release gates</h2>
+<h3 id="151-required-mathematical-fixtures">15.1 Required mathematical fixtures</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Case</th>
+<th scope="col">Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 × 1 × 1 prism</td>
+<td>Volume 1 cm³; surface area 6 cm²</td>
+</tr>
+<tr class="even">
+<td>3 × 2 × 4 prism</td>
+<td>Base area 6 cm²; volume 24 cm³; surface area 52 cm²</td>
+</tr>
+<tr class="odd">
+<td>3 × 2 × 1 prism</td>
+<td>Face areas 6, 6, 3, 3, 2, 2 cm²; total 22 cm²</td>
+</tr>
+<tr class="even">
+<td>2 cm cube</td>
+<td>Volume 8 cm³; surface area 24 cm²</td>
+</tr>
+<tr class="odd">
+<td>4 cm cube</td>
+<td>Volume 64 cm³; surface area 96 cm²</td>
+</tr>
+<tr class="even">
+<td>6 × 2 × 2 prism</td>
+<td>Volume 24 cm³; surface area 56 cm²</td>
+</tr>
+<tr class="odd">
+<td>4 × 3 × 4 prism</td>
+<td>Volume 48 cm³; surface area 80 cm²</td>
+</tr>
+<tr class="even">
+<td>Permuted edge lengths</td>
+<td>Volume and total surface area remain unchanged</td>
+</tr>
+<tr class="odd">
+<td>Uniform doubling</td>
+<td>Length factor 2, surface-area factor 4, volume factor 8</td>
+</tr>
+<tr class="even">
+<td>Camera motion or fold progress</td>
+<td>Mathematical dimensions and results remain unchanged</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="152-required-checks">15.2 Required checks</h3>
+<ol type="1">
+<li>Pure mathematical tests cover the fixtures, validation boundaries, all six face identities, and uniform scaling.</li>
+<li>Component tests cover malformed input, wrong unit, correct answer, generic feedback, hint use, and solution-assisted completion.</li>
+<li>Browser flows cover one full volume challenge, one full net challenge, refresh/resume, reset view, and clear-progress confirmation.</li>
+<li>Prediction tests check that answer-bearing readouts and accessible descriptions do not disclose unrevealed answers.</li>
+<li>Net geometry checks verify dimensions, edge adjacency, and distinct faces at fully folded and fully unfolded endpoints. Visual inspection checks the transition.</li>
+<li>Keyboard and touch checks verify usable controls and normal page scrolling.</li>
+<li>Simulated storage denial and WebGL failure leave a usable lesson.</li>
+<li>Type checking, linting, and production build pass.</li>
+</ol>
+<h3 id="153-definition-of-done">15.3 Definition of done</h3>
+<ul>
+<li>All P0 requirements and 12 core challenges are implemented.</li>
+<li>Both enrichment prompts work and are labeled appropriately.</li>
+<li>Mathematical fixtures pass and there are no known incorrect answers or misleading diagrams.</li>
+<li>Standards mapping matches section 4, with subsets and preview clearly identified.</li>
+<li>Core interactions work at desktop and narrow widths.</li>
+<li>The accessible alternatives support the essential reasoning and response actions.</li>
+<li>Local progress and its failure modes work.</li>
+<li>Liam has reviewed the lesson content, and mathematical review is complete.</li>
+<li>The README explains setup, commands, architecture, supported scope, and known limitations.</li>
+<li>A short change log records pilot observations and resulting revisions when a pilot has occurred. Do not fabricate a completed pilot as a release artifact.</li>
+</ul>
+<h2 id="section-16">16. Four-week delivery sequence</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Week</th>
+<th scope="col">Concrete output</th>
+<th scope="col">Gate before proceeding</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>React/TypeScript shell, pure math functions, shared prism, cubes/layers, one full A02 challenge with feedback and fallback</td>
+<td>Correct 2 × 2 × 2 model; complete learner flow; tests and build pass</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>All Lesson A and B tasks; warm-up; units; authored hints; local progress</td>
+<td>Eight core challenges work; refresh resumes correctly</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Lesson C; foldable rectangular-prism net; face list; scaling exploration</td>
+<td>Six faces remain correct through folding; 12 core tasks and enrichment work</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Learner pilot where available; fix confusing interactions; accessibility and browser checks; documentation</td>
+<td>P0 release gates pass; actual observations and fixes are recorded</td>
+</tr>
+</tbody>
+</table>
+</div><p>If time becomes constrained, finish and pilot Lessons A and B first, label the release “Volume Foundations,” and retain Lesson C as unfinished scope. Do not claim the full P0 release is complete or publish inactive lesson cards. Avoid adding P1 work while P0 has unresolved correctness or usability problems.</p>
+<h2 id="section-17">17. Risks and design responses</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Risk</th>
+<th scope="col">Response</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Attractive 3D hides weak instruction</td>
+<td>Every core task includes a prediction, a purposeful inspection, and an explanation</td>
+</tr>
+<tr class="even">
+<td>Hidden cubes encourage visible-face counting</td>
+<td>Layer inspection and a textual/2D alternative reveal interior structure</td>
+</tr>
+<tr class="odd">
+<td>Camera fitting disguises size changes</td>
+<td>Comparison objects share one mathematical and visual scale</td>
+</tr>
+<tr class="even">
+<td>Folded and flat views disagree</td>
+<td>Share face data and test the hinge endpoints and face identity</td>
+</tr>
+<tr class="odd">
+<td>A unit or formula error teaches the wrong idea</td>
+<td>Keep math pure, use independent fixtures, and review content before the pilot</td>
+</tr>
+<tr class="even">
+<td>Broad grade claims exceed implemented coverage</td>
+<td>Display explicit subsets and planned work in the standards information</td>
+</tr>
+<tr class="odd">
+<td>Too much scope for a student project</td>
+<td>Implement one complete volume lesson first; keep future levels outside P0</td>
+</tr>
+<tr class="even">
+<td>Small pilot is overstated</td>
+<td>Treat observations as usability and content feedback</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="section-18">18. Codex starting prompt</h2>
+<p>Copy the prompt below into Codex and provide this PRD as <code>Geometry_Lab_PRD.html</code> in the project.</p>
+<div class="copy-row"><button type="button" id="copy-codex-prompt">Copy Codex prompt</button><span id="copy-status" class="copy-status" role="status" aria-live="polite"></span></div><pre class="text"><code id="codex-prompt-text">Read Geometry_Lab_PRD.html and any applicable repository instructions.
+
+Build Geometry Lab as described in the PRD. Implement only P0; P1 and P2
+are roadmap context. Start by inspecting the existing project. Preserve a
+suitable existing stack. For a new project, use React + TypeScript + Vite,
+Three.js through React Three Fiber, and SVG/DOM alternatives as recommended.
+Check current official documentation for compatible stable dependencies and
+commit a lockfile. Do not use alpha rendering packages.
+
+First implement the Week 1 milestone only:
+1. A small lesson-selection screen and a reusable lesson workspace.
+2. Pure, independently tested rectangular-prism mathematics.
+3. A real interactive 3D prism with labeled whole-number dimensions,
+   unit cubes, useful camera-view controls, and layer inspection.
+4. One complete A02 challenge: predict all cubes in a 2 x 2 x 2 cm prism,
+   submit a value and unit, receive authored feedback, inspect layers,
+   revise or reveal the solution, and continue.
+5. A text/2D alternative that supports the same essential reasoning.
+6. Responsive layout and validation of invalid geometry input.
+
+Preserve the distinction between mathematical state and camera/presentation
+state. Answers must not leak before a prediction through readouts or
+accessible descriptions. Use deterministic authored content, not an AI API.
+Do not add accounts, a backend, analytics, CAD features, or future lessons.
+
+Run meaningful math tests, relevant interaction checks, type checking,
+linting, and a production build. Report the working behavior, validation,
+and remaining P0 scope. Include reproducible run instructions and note any
+checks that could not be performed. Do not claim unimplemented lessons,
+standards mastery, a completed pilot, or browser checks that did not occur.
+
+Make routine implementation choices without asking for confirmation.
+Stop at the Week 1 review point with a working lesson and a concise change
+summary; do not expand into subsequent milestones automatically.</code></pre>
+<p>After reviewing Week 1, the next instruction can be: “Continue with Week 2 of the PRD. Preserve the existing math and accessibility invariants, and run the checks appropriate to the new behavior.”</p>
+<h2 id="section-19">19. Sources</h2>
+<p>Official standards were used to establish the mappings. Product design, scope, milestones, and pilot targets are recommendations for this project.</p>
+<ul>
+<li><strong>S0:</strong> <a href="https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf">California Common Core State Standards: Mathematics — official full document</a>. Relevant sections: grade 5 measurement, grade 6 geometry, grade 7 geometry, and mathematical practices.</li>
+<li><strong>S1:</strong> <a href="https://www.cde.ca.gov/re/cc/mathresources.asp">CDE Common Core mathematics resources</a>. Links the standards publication and the 2023 framework separately.</li>
+<li><strong>S2:</strong> <a href="https://www2.cde.ca.gov/cacs/id/web/390">4.MD.3: rectangle measurement</a>.</li>
+<li><strong>S3:</strong> <a href="https://www2.cde.ca.gov/cacs/math?page=14">CDE standards listing containing 5.MD.3.a–b</a>.</li>
+<li><strong>S4:</strong> <a href="https://www2.cde.ca.gov/cacs/id/web/426">5.MD.4: unit-cube volume measurement</a>.</li>
+<li><strong>S5:</strong> <a href="https://www2.cde.ca.gov/cacs/id/web/427">5.MD.5.a: packing and products</a>.</li>
+<li><strong>S6:</strong> <a href="https://www2.cde.ca.gov/cacs/id/web/428">5.MD.5.b: volume formulas in context</a>.</li>
+<li><strong>S7:</strong> <a href="https://www2.cde.ca.gov/cacs/id/web/429">5.MD.5.c: additive volumes</a>.</li>
+<li><strong>S8:</strong> <a href="https://www2.cde.ca.gov/cacs/id/web/467">6.G.4: nets and surface area</a>.</li>
+<li><strong>S9:</strong> <a href="https://www2.cde.ca.gov/cacs/id/web/540">8.G.9: volumes of curved solids</a>.</li>
+<li><strong>S10:</strong> <a href="https://www2.cde.ca.gov/cacs/id/web/835">G-GMD.5: California scaling addition, Math II record</a>.</li>
+<li><strong>T1:</strong> <a href="https://r3f.docs.pmnd.rs/getting-started/introduction">React Three Fiber introduction and React-version compatibility</a>.</li>
+<li><strong>T2:</strong> <a href="https://vite.dev/guide/">Vite getting-started guide</a>.</li>
+</ul>
+</main>
+  </div>
+  <footer>Geometry Lab · Product requirements · November 30, 2026 · <a href="#prd-content">Back to document</a></footer>
+  <script>
+    (() => {
+      const disclosure = document.getElementById('contents-disclosure');
+      disclosure.open = window.matchMedia('(min-width: 1050px)').matches;
+      document.getElementById('print-document').addEventListener('click', () => window.print());
+      const copyButton = document.getElementById('copy-codex-prompt');
+      const code = document.getElementById('codex-prompt-text');
+      const status = document.getElementById('copy-status');
+      copyButton.addEventListener('click', async () => {
+        try {
+          if (!navigator.clipboard || !window.isSecureContext) throw new Error('Manual copy');
+          await navigator.clipboard.writeText(code.textContent);
+          status.textContent = 'Prompt copied.';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          status.textContent = 'Prompt selected. Press Cmd+C or Ctrl+C to copy.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
