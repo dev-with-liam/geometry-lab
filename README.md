@@ -1,5 +1,7 @@
 # Geometry Lab
 
+**[Open Geometry Lab →](https://dev-with-liam.github.io/geometry-lab/)**
+
 A kid-friendly geometry playground built from `Geometry_Lab_PRD.html` and subsequent requests. Pip, a friendly cube mascot, connects abstract geometry to everyday objects through guided animated walkthroughs.
 
 ## Question coverage
