@@ -2,6 +2,20 @@
 
 **[Open Geometry Lab →](https://dev-with-liam.github.io/geometry-lab/)**
 
+## Practice, assessments, and mock tests
+
+Alongside the 60 guided worksheets, there are **36 original multiple-choice problems** for grades 8–10: six each on slope, coordinates, distance and midpoint, line equations, transformations, and geometry review.
+
+- **[Practice](https://dev-with-liam.github.io/geometry-lab/#/practice):** six-question topic sessions, an interactive slope explorer, optional hints, and immediate worked feedback. Practice progresses from foundation to challenge questions. Answers are locked once checked, and hints are recorded as assistance.
+- **[Assessments](https://dev-with-liam.github.io/geometry-lab/#/assessments):** 12 untimed questions, two from each topic, with solutions withheld until submission.
+- **[Mock tests](https://dev-with-liam.github.io/geometry-lab/#/mock-tests):** 18 questions, three from each topic, with optional 20-minute timing, flags, and navigation between questions. The timer continues across refreshes and closed tabs; expired sessions submit on return.
+
+Results include a score, topic breakdown, explanations, and a way to practice missed questions. Each correct answer earns one point; unanswered questions (and unchecked practice responses) earn zero. These are learning checks, not official exam papers or mastery ratings. Each mode saves its latest session locally; no account is needed. New sessions reshuffle this finite bank, so questions can repeat. Clearing browser progress also clears these sessions.
+
+Design references: [Brilliant’s coordinate-geometry progression](https://brilliant.org/courses/coordinate-geometry/selecting-shapes/?lesson=selecting-shapes) and [Third Space Learning’s coordinate-plane diagnostic approach](https://thirdspacelearning.com/secondary-resources/gcse-maths-diagnostic-questions-geometry-in-the-coordinate-plane/). All new questions, diagrams, and explanations are authored for Geometry Lab; neither provider is affiliated with this app.
+
+## Guided worksheets
+
 A kid-friendly geometry playground built from `Geometry_Lab_PRD.html` and subsequent requests. Pip, a friendly cube mascot, connects abstract geometry to everyday objects through guided animated walkthroughs.
 
 ## Question coverage

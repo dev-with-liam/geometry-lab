@@ -1,0 +1,61 @@
+import {test,expect} from '@playwright/test';
+import {createSession} from '../src/studySession';
+
+test('practice offers slope exploration, hints, saved navigation, and review',async({page})=>{
+ await page.goto('/#/practice');
+ await page.getByText('Explore slope: move a point',{exact:true}).click();
+ await page.getByRole('slider',{name:'B x-coordinate'}).fill('-2');
+ await expect(page.getByText('Slope is undefined: this line is vertical.')).toBeVisible();
+ await page.getByRole('combobox',{name:/Practice topic/}).selectOption('Slope');
+ await page.getByRole('button',{name:'Start practice',exact:true}).click();
+ await page.getByRole('button',{name:'Show a hint'}).click();
+ await expect(page.locator('.study-hint')).toBeVisible();
+ await page.getByRole('radio').first().check();await page.getByRole('button',{name:'Check answer'}).click();
+ await expect(page.locator('.study-feedback')).toBeVisible();
+ await page.getByRole('button',{name:/Next question/}).click();
+ await page.getByRole('button',{name:'Flag for review',exact:true}).click();
+ await page.reload();await expect(page.getByRole('button',{name:'Question 2, unanswered, flagged'})).toHaveAttribute('aria-current','step');
+ await page.setViewportSize({width:360,height:780});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.screenshot({path:'test-results/study-practice-mobile.png',fullPage:true});
+ await page.getByRole('button',{name:'Finish practice'}).click();
+ await page.getByRole('button',{name:'Confirm submission'}).click();
+ await expect(page.getByRole('heading',{name:'Your results'})).toBeVisible();
+ await expect(page.locator('.study-review article')).toHaveCount(6);
+});
+test('assessment defers solutions, confirms incomplete submission, and starts missed-question practice',async({page})=>{
+ await page.goto('/#/assessments');await page.getByRole('button',{name:/Start assessment/}).click();
+ await expect(page.getByRole('radio')).toHaveCount(4);
+ await expect(page.getByRole('button',{name:'Show a hint'})).toHaveCount(0);
+ await expect(page.locator('.study-feedback')).toHaveCount(0);
+ await page.getByRole('radio').first().check();await page.getByRole('button',{name:'Submit test'}).click();
+ await expect(page.getByText(/11 questions are unanswered/)).toBeVisible();
+ await page.getByRole('button',{name:'Keep working'}).click();
+ await expect(page.getByRole('heading',{name:'Your results'})).toHaveCount(0);
+ await page.getByRole('button',{name:'Submit test'}).click();await page.getByRole('button',{name:'Confirm submission'}).click();
+ await expect(page.locator('.study-review article')).toHaveCount(12);
+ await page.screenshot({path:'test-results/study-results-desktop.png',fullPage:true});
+ await page.reload();await expect(page.getByRole('heading',{name:'Your results'})).toBeVisible();
+ await page.getByRole('button',{name:'Practice missed questions'}).click();await page.getByRole('button',{name:'Start review practice'}).click();
+ await expect(page).toHaveURL(/#\/practice$/);await expect(page.getByRole('button',{name:'Show a hint'})).toBeVisible();
+});
+test('timed mock submits when its deadline passes and preserves saved answers',async({page})=>{
+ await page.clock.install();
+ await page.goto('/#/mock-tests');await page.getByRole('checkbox',{name:'Use a 20-minute timer'}).check();
+ await page.getByRole('button',{name:'Start mock test',exact:true}).click();
+ await expect(page.getByRole('timer')).toBeVisible();await page.getByRole('radio').first().check();
+ await page.clock.fastForward(20*60*1000+1000);
+ await expect(page.getByText('TIME IS UP',{exact:true})).toBeVisible();
+ await expect(page.locator('.study-review article')).toHaveCount(18);
+ await page.reload();await expect(page.getByRole('heading',{name:'Your results'})).toBeVisible();
+});
+test('an expired mock is submitted on reopening and storage denial does not prevent practice',async({page})=>{
+ const session=createSession('mock',['slope-1','slope-2'],true,Date.now()-1201000);session.answers['slope-1']='3/2';
+ await page.addInitScript(s=>localStorage.setItem('geometry-lab-study-v1-mock',JSON.stringify(s)),session);
+ await page.goto('/#/mock-tests');await expect(page.getByText('50% correct',{exact:true})).toBeVisible();
+ await page.addInitScript(()=>{Storage.prototype.setItem=()=>{throw new Error('blocked');};Storage.prototype.getItem=()=>{throw new Error('blocked');};});
+ await page.goto('/#/practice');await page.reload();
+ await expect(page.getByText(/Saving is unavailable/)).toBeVisible();
+ await page.getByRole('button',{name:'Start practice',exact:true}).click();await page.getByRole('radio').first().check();
+ await page.getByRole('button',{name:'Check answer'}).click();await expect(page.locator('.study-feedback')).toBeVisible();
+});

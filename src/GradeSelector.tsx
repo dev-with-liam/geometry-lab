@@ -27,6 +27,7 @@ export default function GradeSelector({ grade, onChange }: { grade: Grade; onCha
     <div className="grade-guidance" id="grade-guidance" role="status" aria-live="polite" aria-atomic="true">
       <h3>{selected.title}</h3>
       <p>{selected.description}</p>
+      {grade==='geometry'&&<p><a href="#/practice">Practice slope and coordinate geometry</a> · <a href="#/assessments">Take an assessment</a> · <a href="#/mock-tests">Try a mock test</a></p>}
       <span className="grade-availability">{available ? `${questions.filter(q=>grade==='all'||q.grade===grade).length} questions available` : 'No lessons available for this level yet'}</span>
     </div>
     {!available && <div className="grade-alternative"><p>You can still explore the available questions at any grade.</p><button onClick={() => onChange('5')}>Explore grade 5 volume</button></div>}
