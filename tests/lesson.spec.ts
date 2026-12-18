@@ -1,7 +1,7 @@
 import {test,expect,type Page} from '@playwright/test';
 async function answer(page:Page,value:string,unit:string){
  await page.getByLabel('Your answer',{exact:true}).fill(value);
- await page.getByLabel('Unit',{exact:true}).selectOption(unit);
+ await page.getByRole('combobox',{name:/^Unit/}).selectOption(unit);
  await page.getByRole('button',{name:/Check my answer|Check again/}).click();
 }
 async function narrow(page:Page){
