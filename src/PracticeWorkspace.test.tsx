@@ -113,3 +113,16 @@ it('distinguishes diameter from radius and supports a solution-assisted Grade 8 
  fireEvent.click(screen.getByRole('button',{name:'A little hint, please'}));fireEvent.click(screen.getByRole('button',{name:'Show me how it works'}));expect(screen.getByText('Volume ≈ 179.50 cm³')).toBeInTheDocument();
  fireEvent.click(screen.getByRole('button',{name:'Finish question'}));expect(JSON.parse(localStorage.getItem(practiceStorageKey)!).items['sphere-2']).toMatchObject({hints:1,revealed:true,stage:'done'});
 });
+it('offers the exact problem walkthrough before any attempt and records help without completing it',()=>{
+ render(<App/>);
+ fireEvent.click(screen.getByRole('button',{name:'Watch example video'}));
+ expect(screen.getByRole('heading',{name:'A step-by-step explanation'})).toBeInTheDocument();
+ expect(screen.getByRole('button',{name:'Pause explanation'})).toBeInTheDocument();
+ const saved=JSON.parse(localStorage.getItem(practiceStorageKey)!).items['area-1'];
+ expect(saved.revealed).toBe(true);
+ expect(saved.attempts).toHaveLength(0);
+ expect(saved.stage).toBe('predict');
+ fireEvent.click(screen.getByRole('button',{name:'Try my answer'}));
+ expect(screen.queryByRole('heading',{name:'A step-by-step explanation'})).toBeNull();
+ expect(screen.getByLabelText('Your answer')).toHaveFocus();
+});
