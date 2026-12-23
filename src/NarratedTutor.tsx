@@ -11,7 +11,7 @@ export default function NarratedTutor({question,onClose,autoPlay=true}:{question
  const lesson=useMemo(()=>tutorLesson(question),[question]);
  const [index,setIndex]=useState(0),[playing,setPlaying]=useState(autoPlay),[revision,setRevision]=useState(0),[progress,setProgress]=useState(0),[complete,setComplete]=useState(false);
  const [sound,setSound]=useState(savedSound),[rate,setRate]=useState(1),[voiceURI,setVoiceURI]=useState(''),[voices,setVoices]=useState<SpeechSynthesisVoice[]>([]);
- const [reduced,setReduced]=useState(()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+ const [reduced,setReduced]=useState(()=>document.documentElement.dataset.reducedMotion==='true'||(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches));
  const supported=typeof window!=='undefined'&&'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
  const [audioState,setAudioState]=useState<AudioState>(supported?'ready':'unavailable');
  const elapsed=useRef(0),speechDone=useRef(!sound||!supported),started=useRef(false),speaking=useRef(false),utterance=useRef<SpeechSynthesisUtterance|null>(null),generation=useRef(0),heading=useRef<HTMLHeadingElement>(null);
